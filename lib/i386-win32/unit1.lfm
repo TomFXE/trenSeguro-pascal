@@ -1,0 +1,69 @@
+object Form1: TForm1
+  Left = 475
+  Height = 202
+  Top = 200
+  Width = 388
+  Caption = 'Form1'
+  LCLVersion = '4.2.0.0'
+  OnShow = FormShow
+  object SQLite3Connection1: TSQLite3Connection
+    Connected = False
+    LoginPrompt = False
+    DatabaseName = 'C:\origenes_datos_bi\CCO\reporte_locomotoras_por_llegar\bd_locomotoras_por_llegar_dev.db'
+    KeepConnection = False
+    Transaction = SQLTransaction1
+    AlwaysUseBigint = False
+    Left = 55
+    Top = 32
+  end
+  object SQLQuery1: TSQLQuery
+    FieldDefs = <>
+    Database = SQLite3Connection1
+    Transaction = SQLTransaction1
+    Params = <>
+    Macros = <>
+    Left = 55
+    Top = 130
+  end
+  object SQLTransaction1: TSQLTransaction
+    Active = False
+    Database = SQLite3Connection1
+    Left = 56
+    Top = 80
+  end
+  object CSVDataset1: TCSVDataset
+    FieldDefs = <>
+    CSVOptions.FirstLineAsFieldNames = True
+    CSVOptions.DefaultFieldLength = 255
+    CSVOptions.Delimiter = ','
+    CSVOptions.QuoteChar = '"'
+    CSVOptions.LineEnding = #13#10
+    CSVOptions.IgnoreOuterWhitespace = False
+    CSVOptions.QuoteOuterWhitespace = True
+    Left = 152
+    Top = 32
+  end
+  object OracleConnection1: TOracleConnection
+    Connected = False
+    LoginPrompt = False
+    KeepConnection = False
+    Transaction = SQLTransaction2
+    Left = 248
+    Top = 32
+  end
+  object SQLQuery2: TSQLQuery
+    FieldDefs = <>
+    Database = OracleConnection1
+    Transaction = SQLTransaction2
+    Params = <>
+    Macros = <>
+    Left = 248
+    Top = 80
+  end
+  object SQLTransaction2: TSQLTransaction
+    Active = False
+    Database = OracleConnection1
+    Left = 248
+    Top = 130
+  end
+end
